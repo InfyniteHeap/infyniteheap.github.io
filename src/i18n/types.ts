@@ -26,6 +26,9 @@ export interface UIStrings {
     zoomImage: string;
     imagePreview: string;
     closeImagePreview: string;
+    wechatShareHint: string;
+    linkCopied: string;
+    copyLink: string;
   };
   pagination: {
     prev: string;

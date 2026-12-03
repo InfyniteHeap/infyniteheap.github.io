@@ -89,7 +89,11 @@ interface ShareLink {
    * e.g. "facebook" → src/assets/icons/socials/facebook.svg
    */
   name: string;
-  /** Base share URL. The post URL will be appended as a query param. */
+  /**
+   * Base share URL. `{url}` and `{title}` are replaced with the encoded page
+   * URL and title. When neither placeholder is present, the page URL is
+   * appended for backwards compatibility.
+   */
   url: string;
   /**
    * Accessible label for the icon link (aria-label, title attribute).
@@ -97,6 +101,11 @@ interface ShareLink {
    * Override when the default wording doesn't fit.
    */
   linkTitle?: string;
+  /**
+   * Special client-side behaviour instead of opening `url` in a new tab.
+   * "wechat" uses the system share sheet, or copies the link when unavailable.
+   */
+  action?: "wechat";
 }
 
 interface AstroPaperConfig {

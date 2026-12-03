@@ -27,6 +27,9 @@ export default {
     zoomImage: "Zoom image",
     imagePreview: "Image preview",
     closeImagePreview: "Close image preview",
+    wechatShareHint: "Tap ··· in the top-right corner to share with friends",
+    linkCopied: "Link copied. Paste it in WeChat.",
+    copyLink: "Copy link",
   },
   pagination: {
     prev: "Prev",

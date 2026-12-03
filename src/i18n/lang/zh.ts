@@ -27,6 +27,9 @@ export default {
     zoomImage: "放大图片",
     imagePreview: "图片预览",
     closeImagePreview: "关闭图片预览",
+    wechatShareHint: "请点击右上角 ··· 分享给朋友",
+    linkCopied: "链接已复制，请到微信中粘贴",
+    copyLink: "复制链接",
   },
   pagination: {
     prev: "上一页",

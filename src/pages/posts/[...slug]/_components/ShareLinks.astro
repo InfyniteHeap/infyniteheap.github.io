@@ -3,6 +3,12 @@ import LinkButton from "@/components/LinkButton.astro";
 import { tplStr, useTranslations } from "@/i18n";
 import config from "@/config";
 
+type Props = {
+  title: string;
+};
+
+const { title: postTitle } = Astro.props;
+
 const { shareLinks } = config;
 const t = useTranslations(Astro.currentLocale);
 
@@ -10,13 +16,20 @@ const icons = import.meta.glob<{
   default: (_props: Record<string, unknown>) => unknown;
 }>("/src/assets/icons/socials/*.svg");
 
-const pageUrl = Astro.url;
+const pageUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 
 const platformLabel = (name: string) =>
   name.charAt(0).toUpperCase() + name.slice(1);
 
+const shareHref = (template: string) =>
+  template.includes("{url}") || template.includes("{title}")
+    ? template
+        .replaceAll("{url}", encodeURIComponent(pageUrl))
+        .replaceAll("{title}", encodeURIComponent(postTitle))
+    : `${template}${pageUrl}`;
+
 const items = await Promise.all(
-  shareLinks.map(async ({ name, url, linkTitle }) => {
+  shareLinks.map(async ({ name, url, linkTitle, action }) => {
     const mod = await icons[`/src/assets/icons/socials/${name}.svg`]?.();
     const Icon = mod?.default;
     const title =
@@ -24,7 +37,7 @@ const items = await Promise.all(
       (name === "mail"
         ? t.post.sharePostViaEmail
         : tplStr(t.post.sharePostOn, { platform: platformLabel(name) }));
-    return { url, title, Icon };
+    return { name, action, href: shareHref(url), title, Icon };
   })
 );
 ---
@@ -33,20 +46,102 @@ const items = await Promise.all(
   <div class="flex flex-none flex-col items-center justify-center gap-1 sm:items-end">
     <span class="italic">{t.post.sharePostIntro}</span>
     <div class="text-center">
-      {items.map(({ url, title, Icon }) =>
+      {items.map(({ action, href, title, Icon }) =>
         Icon ? (
-          <LinkButton
-            href={`${url}${pageUrl}`}
-            class="scale-90 p-2 hover:rotate-6 sm:p-1"
-            title={title}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Icon class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" />
-            <span class="sr-only">{title}</span>
-          </LinkButton>
+          action === "wechat" ? (
+            <button
+              type="button"
+              class="group inline-flex scale-90 items-center gap-1 p-2 hover:rotate-6 hover:text-accent sm:p-1"
+              title={title}
+              aria-label={title}
+              data-wechat-share
+              data-share-url={pageUrl}
+              data-share-title={postTitle}
+              data-copied-label={t.post.linkCopied}
+              data-wechat-hint={t.post.wechatShareHint}
+              data-copy-label={t.post.copyLink}
+            >
+              <Icon class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" />
+              <span class="sr-only">{title}</span>
+            </button>
+          ) : (
+            <LinkButton
+              href={href}
+              class="scale-90 p-2 hover:rotate-6 sm:p-1"
+              title={title}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" />
+              <span class="sr-only">{title}</span>
+            </LinkButton>
+          )
         ) : null
       )}
     </div>
+    <span
+      id="share-status"
+      role="status"
+      aria-live="polite"
+      class="text-muted-foreground text-xs"
+      hidden
+    ></span>
   </div>
 )}
+
+<script>
+  let statusTimer: number | undefined;
+
+  function showShareStatus(message: string) {
+    const status = document.getElementById("share-status");
+    if (!status) return;
+
+    status.textContent = message;
+    status.hidden = false;
+    window.clearTimeout(statusTimer);
+    statusTimer = window.setTimeout(() => {
+      status.hidden = true;
+      status.textContent = "";
+    }, 4000);
+  }
+
+  function initWechatShare() {
+    const button = document.querySelector<HTMLButtonElement>(
+      "[data-wechat-share]"
+    );
+    if (!button || button.dataset.bound === "true") return;
+    button.dataset.bound = "true";
+
+    button.addEventListener("click", async () => {
+      const url = button.dataset.shareUrl ?? window.location.href;
+      const title = button.dataset.shareTitle ?? document.title;
+
+      // WeChat's in-app browser does not expose the system share sheet.
+      if (/MicroMessenger/i.test(navigator.userAgent)) {
+        showShareStatus(button.dataset.wechatHint ?? "Tap ··· to share");
+        return;
+      }
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, url });
+          return;
+        } catch (error) {
+          if (error instanceof DOMException && error.name === "AbortError") {
+            return;
+          }
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(url);
+        showShareStatus(button.dataset.copiedLabel ?? "Link copied");
+      } catch {
+        window.prompt(button.dataset.copyLabel ?? "Copy link", url);
+      }
+    });
+  }
+
+  document.addEventListener("astro:page-load", initWechatShare);
+  initWechatShare();
+</script>
