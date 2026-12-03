@@ -1,37 +1,28 @@
 ---
-title: "About"
-description: "A bit about me and this blog."
+title: "关于"
+description: "关于 InfyniteHeap 和他的个人博客。"
 ---
 
-AstroPaper is a minimal, accessible and SEO-friendly blog theme built with [Astro](https://astro.build/) and [Tailwind CSS](https://tailwindcss.com/).
+你好，我是 InfyniteHeap。
 
-![Astro Paper](@/assets/images/astropaper-og.jpg)
+这里是我的个人博客，主要记录：
 
-AstroPaper provides a solid foundation for blogs, or even portfolios\_ with full markdown support, built-in dark mode, and a clean layout that works out-of-the-box.
+- Rust 学习笔记
+- 数据结构与算法
+- 一些日常杂谈
 
-The blog posts in this theme also serve as guides, docs or example articles\_ making AstroPaper a flexible starting point for your next content-driven site.
+我希望通过写作整理自己的思路，也希望能帮到偶然路过的你。
 
-## Features
+## 关于本站
 
-AstroPaper comes with a set of useful features that make content publishing easy and effective:
+本站使用 [Astro](https://astro.build/) 和
+[AstroPaper](https://github.com/satnaing/astro-paper) 构建，部署在 GitHub Pages 上。
 
-- SEO-friendly
-- Fast performance
-- Light & dark mode
-- Highly customizable
-- Organizable blog posts
-- Responsive & accessible
-- Static search with [PageFind](https://pagefind.app/)
-- Automatic social image generation
+- GitHub：[@InfyniteHeap](https://github.com/InfyniteHeap)
+- 邮箱：[infyniteheap1123@outlook.com](mailto:infyniteheap1123@outlook.com)
 
-and so much more.
+## 许可证
 
-## Show your support
-
-If you like [AstroPaper](https://github.com/satnaing/astro-paper), consider giving it a star ⭐️.
-
-Found a bug 🐛 or have an improvement ✨ in mind? Feel free to open an [issue](https://github.com/satnaing/astro-paper/issues), submit a [pull request](https://github.com/satnaing/astro-paper/pulls) or start a [discussion](https://github.com/satnaing/astro-paper/discussions).
-
-If you find this theme helpful, you can also [sponsor me on GitHub](https://github.com/sponsors/satnaing) or [buy me a coffee](https://buymeacoffee.com/satnaing) to show your support — every penny counts.
-
-Kyay zuu! 🙏🏼
+本站文章采用
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+许可协议。
