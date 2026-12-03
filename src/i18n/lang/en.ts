@@ -72,6 +72,7 @@ export default {
     toggleTheme: "Toggle theme",
     lightMode: "Light mode",
     darkMode: "Dark mode",
+    rssFeed: "RSS Feed",
     searchPlaceholder: "Search posts...",
     noResults: "No results found",
     goToPreviousPage: "Go to previous page",

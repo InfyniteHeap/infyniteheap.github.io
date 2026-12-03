@@ -72,6 +72,7 @@ export interface UIStrings {
     toggleTheme: string;
     lightMode: string;
     darkMode: string;
+    rssFeed: string;
     searchPlaceholder: string;
     noResults: string;
     goToPreviousPage: string;

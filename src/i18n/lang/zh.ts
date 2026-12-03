@@ -72,6 +72,7 @@ export default {
     toggleTheme: "切换主题",
     lightMode: "浅色模式",
     darkMode: "深色模式",
+    rssFeed: "RSS 订阅",
     searchPlaceholder: "搜索文章……",
     noResults: "未找到结果",
     goToPreviousPage: "前往上一页",
