@@ -7,7 +7,6 @@ export default defineAstroPaperConfig({
     description: "这里是我的个人博客，我会在此分享各种好玩的东西（确信）。",
     author: "InfyniteHeap",
     profile: undefined,
-    // No static file: with dynamicOgImage enabled this falls back to /og.png.
     ogImage: "default-og.jpg",
     lang: "zh",
     timezone: "Asia/Shanghai",
