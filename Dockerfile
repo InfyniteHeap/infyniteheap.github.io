@@ -1,15 +1,16 @@
 # Base stage for building the static files
-FROM node:lts AS base
+FROM node:26 AS base
 WORKDIR /app
 
-# Install pnpm
-RUN corepack enable && corepack prepare pnpm@latest --activate
+# Use Bun as the package manager and build runner. Node.js stays in the image
+# because the build script shells out to `node` (see package.json).
+COPY --from=oven/bun:1.4.5 /usr/local/bin/bun /usr/local/bin/bun
 
-COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
 
 COPY . .
-RUN pnpm run build
+RUN bun run build
 
 # Runtime stage for serving the application
 FROM nginx:mainline-alpine-slim AS runtime
