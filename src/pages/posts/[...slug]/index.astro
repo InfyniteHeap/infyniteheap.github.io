@@ -188,14 +188,6 @@ const ogImage = ogImageUrl
 </PostLayout>
 
 <script is:inline data-astro-rerun>
-  const pageLabels = document.getElementById("main-content")?.dataset ?? {};
-  const copyButtonLabel = pageLabels.copyLabel ?? "Copy";
-  const copiedLabel = pageLabels.copiedLabel ?? "Copied";
-  const zoomLabel = pageLabels.zoomLabel ?? "Zoom image";
-  const imagePreviewLabel = pageLabels.imagePreviewLabel ?? "Image preview";
-  const closePreviewLabel =
-    pageLabels.closePreviewLabel ?? "Close image preview";
-
   function createProgressBar() {
     const progressContainer = document.createElement("div");
     progressContainer.className =
@@ -249,6 +241,9 @@ const ogImage = ogImageUrl
   addHeadingLinks();
 
   function attachCopyButtons() {
+    const labels = document.getElementById("main-content")?.dataset ?? {};
+    const copyButtonLabel = labels.copyLabel ?? "Copy";
+    const copiedLabel = labels.copiedLabel ?? "Copied";
     const codeBlocks = Array.from(document.querySelectorAll("pre"));
 
     for (const codeBlock of codeBlocks) {
@@ -296,6 +291,11 @@ const ogImage = ogImageUrl
   function initLightbox() {
     const article = document.getElementById("article");
     if (!article) return;
+
+    const labels = document.getElementById("main-content")?.dataset ?? {};
+    const zoomLabel = labels.zoomLabel ?? "Zoom image";
+    const imagePreviewLabel = labels.imagePreviewLabel ?? "Image preview";
+    const closePreviewLabel = labels.closePreviewLabel ?? "Close image preview";
 
     const prefersReducedMotion = () =>
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
