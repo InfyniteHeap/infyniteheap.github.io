@@ -52,23 +52,6 @@ const homePath = getRelativeLocaleUrl(locale, "");
         <span class="sr-only">RSS Feed</span>
       </a>
       <p>{config.site.description}</p>
-      <p class="mt-2">
-        这里主要记录 Rust、数据结构与算法，以及一些日常杂谈。你可以在
-        <LinkButton
-          class="hover:text-accent underline decoration-dashed underline-offset-4"
-          href={getRelativeLocaleUrl(locale, "posts")}
-        >
-          文章
-        </LinkButton>
-        页浏览全部内容，或者看看
-        <LinkButton
-          class="hover:text-accent underline decoration-dashed underline-offset-4"
-          href={getRelativeLocaleUrl(locale, "about")}
-        >
-          关于
-        </LinkButton>
-        。
-      </p>
       {socials.length > 0 && (
         <div class="mt-4 flex max-sm:flex-col sm:items-center">
           <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
