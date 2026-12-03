@@ -189,6 +189,8 @@ const ogImage = ogImageUrl
 
 <script is:inline data-astro-rerun>
   function createProgressBar() {
+    if (document.getElementById("myBar")) return;
+
     const progressContainer = document.createElement("div");
     progressContainer.className =
       "progress-container fixed top-0 z-10 h-1 w-full bg-background";
@@ -203,6 +205,9 @@ const ogImage = ogImageUrl
   createProgressBar();
 
   function updateScrollProgress() {
+    if (window.__postScrollProgressBound) return;
+    window.__postScrollProgressBound = true;
+
     document.addEventListener("scroll", () => {
       const winScroll =
         document.body.scrollTop || document.documentElement.scrollTop;
@@ -225,6 +230,8 @@ const ogImage = ogImageUrl
       document.querySelectorAll("#article :is(h2, h3, h4, h5, h6)")
     );
     for (const heading of headings) {
+      if (heading.querySelector(".heading-link")) continue;
+
       heading.classList.add("group");
       const link = document.createElement("a");
       link.className =
@@ -667,7 +674,10 @@ const ogImage = ogImageUrl
     );
   }
 
-  document.addEventListener("astro:after-swap", () =>
-    window.scrollTo({ left: 0, top: 0, behavior: "instant" })
-  );
+  if (!window.__postScrollResetBound) {
+    window.__postScrollResetBound = true;
+    document.addEventListener("astro:after-swap", () =>
+      window.scrollTo({ left: 0, top: 0, behavior: "instant" })
+    );
+  }
 </script>
