@@ -39,5 +39,27 @@ export default defineAstroPaperConfig({
       linkTitle: "发送邮件",
     },
   ],
-  shareLinks: [],
+  shareLinks: [
+    {
+      name: "wechat",
+      url: "",
+      linkTitle: "分享到微信",
+      action: "wechat",
+    },
+    {
+      name: "qq",
+      url: "https://connect.qq.com/widget/shareqq/index.html?url={url}&title={title}",
+      linkTitle: "分享到 QQ",
+    },
+    {
+      name: "weibo",
+      url: "https://service.weibo.com/share/share.php?url={url}&title={title}",
+      linkTitle: "分享到微博",
+    },
+    {
+      name: "douban",
+      url: "https://www.douban.com/share/service?href={url}&name={title}",
+      linkTitle: "分享到豆瓣",
+    },
+  ],
 });
