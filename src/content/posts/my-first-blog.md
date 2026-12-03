@@ -2,7 +2,7 @@
 title: "我的第一篇博客"
 description: "打招呼，以及简述自建博客的原因。"
 pubDatetime: 2025-07-04T20:42:42+08:00
-modDatetime: 2026-12-03T18:00:00+08:00
+modDatetime: 2026-12-03T22:10:00+08:00
 tags:
   - 杂谈
 ---
@@ -13,7 +13,9 @@ tags:
 >
 > ![「欸嘿」是什么意思啊…！！](assets/paimon.png)
 
-我认为，作为一个程序员，拥有自己的博客平台无疑是加分项。~~经过一段时间的摸索，我最终决定使用 [Hugo](https://gohugo.io/) 搭建博客框架，并采用 [Stack](https://stack.jimmycai.com/) 这个主题来美化我的博客页面。很漂亮，不是吗？~~现在已经迁移到 [Astro](https://astro.build/) 框架及 [AstroPaper](https://astro-paper.pages.dev/) 主题咯。:D
+我认为，作为一个程序员，拥有自己的博客平台无疑是加分项。经过一段时间的摸索，我最终决定使用 [Hugo](https://gohugo.io/) 搭建博客框架，并采用 [Stack](https://stack.jimmycai.com/) 这个主题来美化我的博客页面。很漂亮，不是吗？
+
+> 注：现在已经迁移到 [Astro](https://astro.build/) 框架及 [AstroPaper](https://astro-paper.pages.dev/) 主题咯。:D
 
 不过，上面只是我决定自己搭建博客的次要原因。主要原因有以下两点：
 
