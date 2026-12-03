@@ -90,6 +90,13 @@ export default defineConfig({
     // stay in package.json so a customised config importing them still builds,
     // and are removed in v8.
     processor: unified({
+      remarkRehype: {
+        footnoteLabel: "脚注",
+        footnoteBackLabel: (referenceIndex: number, rereferenceIndex: number) =>
+          `返回引用 ${referenceIndex + 1}${
+            rereferenceIndex > 1 ? `-${rereferenceIndex}` : ""
+          }`,
+      },
       rehypePlugins: [
         rehypeHeadingIds,
         rehypeInlineToc,
