@@ -16,11 +16,22 @@ const { site } = config;
 const { title, description, ogImage, canonicalURL, pubDatetime, modDatetime } =
   Astro.props;
 
+const siteUrl = Astro.site ?? Astro.url;
+const pageUrl = new URL(canonicalURL ?? Astro.url.pathname, siteUrl).href;
+const publisherLogo = new URL("favicon-192x192.png", siteUrl).href;
+
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline: title ?? site.title,
-  image: ogImage,
+  description,
+  image: ogImage ?? new URL(site.ogImage, siteUrl).href,
+  url: pageUrl,
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": pageUrl,
+  },
+  inLanguage: site.lang,
   ...(pubDatetime && { datePublished: pubDatetime.toISOString() }),
   ...(modDatetime && { dateModified: modDatetime.toISOString() }),
   author: [
@@ -30,6 +41,16 @@ const structuredData = {
       ...(site.profile && { url: site.profile }),
     },
   ],
+  publisher: {
+    "@type": "Organization",
+    name: site.title,
+    logo: {
+      "@type": "ImageObject",
+      url: publisherLogo,
+      width: 192,
+      height: 192,
+    },
+  },
 };
 
 // JSON.stringify leaves `<` alone, so a title containing `</script>` would
