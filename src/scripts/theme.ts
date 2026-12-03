@@ -24,7 +24,13 @@ function reflect(): void {
   const root = document.firstElementChild;
   root?.setAttribute("data-theme", themeValue);
   root?.classList.toggle("dark", themeValue === DARK);
-  document.querySelector("#theme-btn")?.setAttribute("aria-label", themeValue);
+
+  const themeButton = document.querySelector<HTMLElement>("#theme-btn");
+  const label =
+    themeValue === DARK
+      ? (themeButton?.dataset.darkLabel ?? "dark")
+      : (themeButton?.dataset.lightLabel ?? "light");
+  themeButton?.setAttribute("aria-label", label);
 
   // Fill <meta name="theme-color"> with the computed background colour so
   // Android's browser chrome matches the page background.
