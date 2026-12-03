@@ -22,6 +22,11 @@ export default {
     editPage: "编辑页面",
     previousPost: "上一篇",
     nextPost: "下一篇",
+    copyCode: "复制",
+    copied: "已复制",
+    zoomImage: "放大图片",
+    imagePreview: "图片预览",
+    closeImagePreview: "关闭图片预览",
   },
   pagination: {
     prev: "上一页",
@@ -57,6 +62,8 @@ export default {
   a11y: {
     skipToContent: "跳到正文",
     skipTableOfContents: "跳到目录",
+    breadcrumb: "面包屑导航",
+    pagination: "分页导航",
     openMenu: "打开菜单",
     closeMenu: "关闭菜单",
     toggleTheme: "切换主题",

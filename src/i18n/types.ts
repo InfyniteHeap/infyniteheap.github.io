@@ -21,6 +21,11 @@ export interface UIStrings {
     editPage: string;
     previousPost: string;
     nextPost: string;
+    copyCode: string;
+    copied: string;
+    zoomImage: string;
+    imagePreview: string;
+    closeImagePreview: string;
   };
   pagination: {
     prev: string;
@@ -57,6 +62,8 @@ export interface UIStrings {
     skipToContent: string;
     /** Optional until v8, so older locale files still type-check. */
     skipTableOfContents?: string;
+    breadcrumb: string;
+    pagination: string;
     openMenu: string;
     closeMenu: string;
     toggleTheme: string;

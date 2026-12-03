@@ -28,8 +28,16 @@ export default defineAstroPaperConfig({
     toc: true,
   },
   socials: [
-    { name: "github",   url: "https://github.com/InfyniteHeap" },
-    { name: "mail",     url: "mailto:infyniteheap1123@outlook.com" },
+    {
+      name: "github",
+      url: "https://github.com/InfyniteHeap",
+      linkTitle: "GitHub",
+    },
+    {
+      name: "mail",
+      url: "mailto:infyniteheap1123@outlook.com",
+      linkTitle: "发送邮件",
+    },
   ],
   shareLinks: [],
 });

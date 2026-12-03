@@ -22,6 +22,11 @@ export default {
     editPage: "Edit page",
     previousPost: "Previous Post",
     nextPost: "Next Post",
+    copyCode: "Copy",
+    copied: "Copied",
+    zoomImage: "Zoom image",
+    imagePreview: "Image preview",
+    closeImagePreview: "Close image preview",
   },
   pagination: {
     prev: "Prev",
@@ -57,6 +62,8 @@ export default {
   a11y: {
     skipToContent: "Skip to content",
     skipTableOfContents: "Skip table of contents",
+    breadcrumb: "Breadcrumb",
+    pagination: "Pagination",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     toggleTheme: "Toggle theme",
